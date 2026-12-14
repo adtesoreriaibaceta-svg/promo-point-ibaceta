@@ -47,7 +47,7 @@
   
 </header>
 <main>
-  <div id="aviso-desactualizado" data-actualizado="2026-12-14T09:11:40.173619">
+  <div id="aviso-desactualizado" data-actualizado="2026-12-14T09:12:40.303867">
     ⚠ <strong>Este dato podría estar desactualizado</strong> — la actualización automática no corrió hoy como debería.
     Avisale a Marcia antes de confiar en este número para presupuestar una venta.
   </div>
@@ -57,7 +57,7 @@
     <div class="disponible-monto">$17.828.846</div>
     <div class="barra-wrap"><div class="barra"></div></div>
     <div class="barra-txt">10.9% del presupuesto usado</div>
-    <div class="actualizado">Última actualización: 14/12/2026 09:11 hs (Arg.)</div>
+    <div class="actualizado">Última actualización: 14/12/2026 09:12 hs (Arg.)</div>
   </div>
 
   <div class="grid">
@@ -78,7 +78,7 @@
   <div class="cond">
     <strong>Condiciones de la campaña:</strong>
     el presupuesto se consume por el monto cobrado con QR (QR Terminal) en 3 cuotas · todos los locales
-    &middot; vigencia 21/11/2026 al 31/12/2026 o hasta agotar presupuesto
+    &middot; vigencia 01/12/2026 al 31/12/2026 o hasta agotar presupuesto
     &middot; días de campaña: miércoles y viernes.
     Las anulaciones de ventas de días de campaña se descuentan del consumido.
   </div>
@@ -94,7 +94,7 @@
     var actualizado = new Date(el.getAttribute('data-actualizado'));
     var ahora = new Date();
     var dias = [3, 5];
-    var inicio = new Date('2026-11-21T00:00:00'), fin = new Date('2026-12-31T23:59:59');
+    var inicio = new Date('2026-12-01T00:00:00'), fin = new Date('2026-12-31T23:59:59');
     var ayer = new Date(ahora.getTime() - 86400000);
     var esHoy = actualizado.toDateString() === ahora.toDateString();
     var promoHoy = ahora >= inicio && ahora <= fin && dias.indexOf(ahora.getDay()) >= 0 && ahora.getHours() >= 11;

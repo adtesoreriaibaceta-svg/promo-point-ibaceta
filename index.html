@@ -3,144 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Promo QR MP — Disponible de presupuesto</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>Ibaceta · Disponible de presupuesto de campañas</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --color-primary: #00548A;
-    --color-accent: #F1891B;
-    --color-bg: #F5F5F5;
-    --color-surface: #FFFFFF;
-    --color-text: #333333;
-    --color-text-inv: #FFFFFF;
-    --font-heading: 'Montserrat', sans-serif;
-    --font-body: 'Open Sans', sans-serif;
-    --radius: 6px;
-    --shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--color-bg); color: var(--color-text);
-    font-family: var(--font-body); -webkit-font-smoothing: antialiased;
-  }
-  header {
-    background: var(--color-primary); color: var(--color-text-inv);
-    padding: 20px 16px; text-align: center;
-  }
-  header h1 {
-    font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; margin: 0 0 4px;
-  }
-  header p { margin: 0; font-size: 0.85rem; opacity: 0.9; }
-  main { max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
-  .card {
-    background: var(--color-surface); border-top: 4px solid var(--color-accent);
-    border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 24px 20px; margin-bottom: 16px; text-align: center;
-  }
-  .estado {
-    display: inline-block; font-family: var(--font-heading); font-weight: 700;
-    font-size: 0.75rem; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 20px;
-    background: #EAF4EC; color: #2E7D32;
-    margin-bottom: 12px;
-  }
-  .disponible-label { font-size: 0.85rem; color: #777; margin-bottom: 4px; }
-  .disponible-monto {
-    font-family: var(--font-heading); font-weight: 800; font-size: 2.4rem;
-    color: var(--color-primary); line-height: 1.1;
-  }
-  .barra-wrap { background: #e6e6e6; border-radius: 20px; height: 10px; margin: 18px 0 6px; overflow: hidden; }
-  .barra { height: 100%; background: #F1891B; width: 78.0%; border-radius: 20px; }
-  .barra-txt { font-size: 0.75rem; color: #888; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
-  .mini { background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
-  .mini-full { grid-column: 1 / -1; text-align: center; }
-  .mini-label { font-size: 0.72rem; color: #888; margin-bottom: 4px; }
-  .mini-monto { font-family: var(--font-heading); font-weight: 700; font-size: 1.05rem; color: var(--color-primary); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th { background: var(--color-primary); color: var(--color-text-inv); padding: 8px; text-align: left; font-weight: 600; }
-  td { padding: 8px; border-bottom: 1px solid #eee; }
-  td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  tr:nth-child(even) td { background: var(--color-bg); }
-  .cond { font-size: 0.78rem; color: #777; line-height: 1.5; margin-top: 18px; }
-  footer {
-    background: #333333; color: #ccc; text-align: center; padding: 14px;
-    font-size: 0.72rem;
-  }
-  .actualizado { font-size: 0.75rem; color: #999; margin-top: 10px; }
-  #aviso-desactualizado {
-    display: none; background: #FDECEA; border: 1px solid #D9342B; border-radius: var(--radius);
-    padding: 10px 14px; font-size: 0.8rem; color: #8a1f16; line-height: 1.4; margin-bottom: 16px;
-  }
-  #aviso-auditoria {
-    background: #FDECEA; border: 1px solid #D9342B; border-radius: var(--radius);
-    padding: 10px 14px; font-size: 0.78rem; color: #8a1f16; line-height: 1.4; margin-bottom: 16px;
-  }
-  #aviso-auditoria ul { margin: 6px 0 0; padding-left: 18px; }
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #F5F5F5; font-family: 'Montserrat', sans-serif; }
+  nav { display: flex; gap: 6px; padding: 8px 8px 0; background: #1f2a36; flex: 0 0 auto; overflow-x: auto; }
+  nav button { flex: 1 0 auto; border: 0; cursor: pointer; padding: 11px 14px; border-radius: 10px 10px 0 0;
+               font-family: inherit; font-weight: 700; font-size: .78rem; letter-spacing: .03em; white-space: nowrap;
+               color: #cfd6dd; background: #2f3d4c; transition: background .15s; }
+  nav button:hover { background: #3a4a5c; }
+  nav button.activa[data-tab="mp"]      { background: #00548A; color: #fff; box-shadow: inset 0 -4px 0 #F1891B; }
+  nav button.activa[data-tab="payway"]  { background: #0B2545; color: #fff; box-shadow: inset 0 -4px 0 #00B8A9; }
+  nav button.activa[data-tab="navidad"] { background: #9E1B32; color: #fff; box-shadow: inset 0 -4px 0 #D4A72C; }
+  iframe { flex: 1 1 auto; width: 100%; border: 0; background: #fff; display: none; }
+  iframe.activa { display: block; }
 </style>
 </head>
 <body>
-<header>
-  <h1>Promo QR Mercado Pago</h1>
-  <p>Promo QR MP Diciembre 2026</p>
-</header>
-<main>
-  <div id="aviso-desactualizado" data-actualizado="2026-12-14T09:02:19.292104">
-    ⚠ <strong>Este dato podría estar desactualizado</strong> — la tarea automática no actualizó la página hoy como debería.
-    Avisale a Marcia antes de confiar en este número para presupuestar una venta.
-  </div>
-  <div class="card">
-    <span class="estado">DISPONIBLE</span>
-    <div class="disponible-label">Disponible del presupuesto mensual</div>
-    <div class="disponible-monto">$2.198.073</div>
-    <div class="barra-wrap"><div class="barra"></div></div>
-    <div class="barra-txt">78.0% del presupuesto usado</div>
-    <div class="actualizado">Última actualización: 14/12/2026 09:02 hs (Arg.)</div>
-  </div>
-
-  <div class="grid">
-    <div class="mini">
-      <div class="mini-label">Presupuesto mensual</div>
-      <div class="mini-monto">$10.000.000</div>
-    </div>
-    <div class="mini">
-      <div class="mini-label">Aplicado a la fecha</div>
-      <div class="mini-monto">$7.801.927</div>
-    </div>
-    <div class="mini mini-full">
-      <div class="mini-label">Cupones utilizados este mes</div>
-      <div class="mini-monto">49</div>
-    </div>
-  </div>
-
-  <div class="cond">
-    <strong>Condiciones de la campaña:</strong>
-    
-    tope de reintegro por cliente $200,000
-    &middot; costo compartido 50%/50% Ibaceta-MP &middot; medio de pago: QR dinero en cuenta
-    &middot; vigencia 2026-12-01 al 2026-12-31 o hasta agotar presupuesto
-    &middot; días de campaña: lunes y miércoles.
-  </div>
-</main>
-<footer>Ibaceta · Herramienta interna de consulta — no válido como comprobante fiscal</footer>
-
+<nav role="tablist">
+  <button role="tab" data-tab="mp">PROMO QR MP</button>
+  <button role="tab" data-tab="payway">PROMO PAYWAY QR</button>
+  <button role="tab" data-tab="navidad">🎄 ESPECIAL NAVIDAD PAYWAY</button>
+</nav>
+<iframe data-tab="mp" title="Promo QR Mercado Pago" data-src="mp.html"></iframe>
+<iframe data-tab="payway" title="Promo Payway QR" data-src="payway-qr.html"></iframe>
+<iframe data-tab="navidad" title="Especial Navidad Payway" data-src="navidad.html"></iframe>
 <script>
-  // Chequeo de "dato desactualizado" del lado del navegador -- no depende de
-  // que una corrida futura publique de nuevo (si el script viene fallando en
-  // silencio, esta página vieja seguiría mostrando un número como si fuera
-  // válido sin esto). Regla: la tarea corre lunes/miércoles cada 30min y
-  // martes/jueves a las 9am -- si hoy es lunes a jueves y ya pasaron más de
-  // 2 horas desde las 9:00 sin que el dato sea de HOY, algo se rompió.
   (function () {
-    var el = document.getElementById('aviso-desactualizado');
-    var actualizado = new Date(el.getAttribute('data-actualizado'));
-    var ahora = new Date();
-    var diaSemana = ahora.getDay(); // 0=dom, 1=lun, 2=mar, 3=mie, 4=jue, 5=vie, 6=sab
-    var esDiaConCorrida = diaSemana >= 1 && diaSemana <= 4;
-    var pasadasLas11 = ahora.getHours() >= 11;
-    var esHoy = actualizado.toDateString() === ahora.toDateString();
-    if (esDiaConCorrida && pasadasLas11 && !esHoy) {
-      el.style.display = 'block';
+    var botones = document.querySelectorAll('nav button'), marcos = document.querySelectorAll('iframe');
+    function abrir(tab) {
+      if (!document.querySelector('nav button[data-tab="' + tab + '"]')) tab = 'mp';
+      botones.forEach(function (b) { b.classList.toggle('activa', b.dataset.tab === tab); });
+      marcos.forEach(function (f) {
+        var on = f.dataset.tab === tab;
+        f.classList.toggle('activa', on);
+        // Carga recién al abrir la pestaña, y con un parámetro para esquivar el caché del navegador.
+        if (on && !f.getAttribute('src')) f.setAttribute('src', f.dataset.src + '?t=' + Math.floor(Date.now() / 60000));
+      });
+      try { history.replaceState(null, '', '#' + tab); } catch (e) {}
     }
+    botones.forEach(function (b) { b.addEventListener('click', function () { abrir(b.dataset.tab); }); });
+    abrir((location.hash || '').replace('#', '') || 'mp');
   })();
 </script>
 </body>

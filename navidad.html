@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Especial Navidad Payway — Disponible de presupuesto</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --primary:#9E1B32; --accent:#D4A72C; --accent2:#0F5B3A; --text:#2b2b2b; --radius:12px;
+          --shadow:0 4px 14px rgba(0,0,0,.09); }
+  * { box-sizing:border-box; }
+  body { margin:0; background:linear-gradient(180deg,#FFF5F5 0%,#F1FAF4 100%); color:var(--text); font-family:'Open Sans',sans-serif; -webkit-font-smoothing:antialiased; min-height:100vh; }
+  header { background:linear-gradient(135deg,#9E1B32 0%,#C62839 55%,#0F5B3A 100%); color:#fff; padding:22px 16px 20px; text-align:center; position:relative; overflow:hidden; }
+  header h1 { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.35rem; margin:0 0 4px; letter-spacing:.01em; }
+  header p { margin:0; font-size:.84rem; opacity:.92; }
+  .deco { letter-spacing:.35em; font-size:.8rem; color:var(--accent); margin-top:8px; }
+  main { max-width:480px; margin:0 auto; padding:20px 16px 40px; position:relative; }
+  .card { background:#fff; border-top:5px solid var(--accent); border-radius:var(--radius); box-shadow:var(--shadow);
+          padding:26px 20px; margin-bottom:16px; text-align:center; }
+  .estado { display:inline-block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.74rem; letter-spacing:.06em;
+            padding:5px 14px; border-radius:20px; margin-bottom:12px; background:#ECEFF1; color:#546E7A; }
+  .disponible-label { font-size:.85rem; color:#777; margin-bottom:4px; }
+  .disponible-monto { font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.4rem; line-height:1.1; color:#9E1B32; }
+  .barra-wrap { background:#e6e6e6; border-radius:20px; height:12px; margin:18px 0 6px; overflow:hidden; }
+  .barra { height:100%; background:#D4A72C; width:0.0%; border-radius:20px; }
+  .barra-txt { font-size:.75rem; color:#888; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; }
+  .mini { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; border-left:4px solid var(--accent2); }
+  .mini-full { grid-column:1 / -1; text-align:center; }
+  .mini-label { font-size:.72rem; color:#888; margin-bottom:4px; }
+  .mini-monto { font-family:'Montserrat',sans-serif; font-weight:700; font-size:1.05rem; color:var(--primary); }
+  .cond { font-size:.78rem; color:#666; line-height:1.55; margin-top:18px; }
+  footer { background:#0F5B3A; color:#e8e8e8; text-align:center; padding:14px; font-size:.72rem; }
+  .actualizado { font-size:.75rem; color:#999; margin-top:10px; }
+  #aviso-desactualizado { display:none; background:#FDECEA; border:1px solid #D9342B; border-radius:var(--radius);
+                          padding:10px 14px; font-size:.8rem; color:#8a1f16; line-height:1.4; margin-bottom:16px; }
+  #aviso-auditoria { background:#FDECEA; border:1px solid #D9342B; border-radius:var(--radius);
+                     padding:10px 14px; font-size:.78rem; color:#8a1f16; line-height:1.4; margin-bottom:16px; }
+  #aviso-auditoria ul { margin:6px 0 0; padding-left:18px; }
+
+  .nieve { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+  .nieve i { position:absolute; top:-12px; color:#fff; text-shadow:0 0 3px rgba(0,0,0,.25); font-style:normal; animation:cae linear infinite; }
+  @keyframes cae { to { transform:translateY(110vh) rotate(360deg); } }
+  header, main, footer { position:relative; z-index:1; }
+  .card { border-top-color:var(--accent); background:linear-gradient(180deg,#fff 0%,#FFFAF0 100%); }
+  @media (prefers-reduced-motion: reduce) { .nieve { display:none; } }
+</style>
+</head>
+<body>
+<div class="nieve" aria-hidden="true"><i style="left:0%;font-size:10px;animation-duration:9s;animation-delay:-0s">❄</i><i style="left:37%;font-size:17px;animation-duration:14s;animation-delay:-3s">❄</i><i style="left:74%;font-size:10px;animation-duration:10s;animation-delay:-6s">❄</i><i style="left:11%;font-size:17px;animation-duration:15s;animation-delay:-9s">❄</i><i style="left:48%;font-size:10px;animation-duration:11s;animation-delay:-0s">❄</i><i style="left:85%;font-size:17px;animation-duration:16s;animation-delay:-3s">❄</i><i style="left:22%;font-size:10px;animation-duration:12s;animation-delay:-6s">❄</i><i style="left:59%;font-size:17px;animation-duration:17s;animation-delay:-9s">❄</i><i style="left:96%;font-size:10px;animation-duration:13s;animation-delay:-0s">❄</i><i style="left:33%;font-size:17px;animation-duration:9s;animation-delay:-3s">❄</i><i style="left:70%;font-size:10px;animation-duration:14s;animation-delay:-6s">❄</i><i style="left:7%;font-size:17px;animation-duration:10s;animation-delay:-9s">❄</i><i style="left:44%;font-size:10px;animation-duration:15s;animation-delay:-0s">❄</i><i style="left:81%;font-size:17px;animation-duration:11s;animation-delay:-3s">❄</i><i style="left:18%;font-size:10px;animation-duration:16s;animation-delay:-6s">❄</i><i style="left:55%;font-size:17px;animation-duration:12s;animation-delay:-9s">❄</i><i style="left:92%;font-size:10px;animation-duration:17s;animation-delay:-0s">❄</i><i style="left:29%;font-size:17px;animation-duration:13s;animation-delay:-3s">❄</i><i style="left:66%;font-size:10px;animation-duration:9s;animation-delay:-6s">❄</i><i style="left:3%;font-size:17px;animation-duration:14s;animation-delay:-9s">❄</i><i style="left:40%;font-size:10px;animation-duration:10s;animation-delay:-0s">❄</i><i style="left:77%;font-size:17px;animation-duration:15s;animation-delay:-3s">❄</i></div>
+<header>
+  <h1>🎄 Especial Navidad Payway</h1>
+  <p>Especial Navidad — Terminal en 3 cuotas sin interés</p>
+  <div class="deco">✦ ❄ ✦ ❄ ✦</div>
+</header>
+<main>
+  <div id="aviso-desactualizado" data-actualizado="2026-12-14T09:11:42.673086">
+    ⚠ <strong>Este dato podría estar desactualizado</strong> — la actualización automática no corrió hoy como debería.
+    Avisale a Marcia antes de confiar en este número para presupuestar una venta.
+  </div>
+  <div class="card">
+    <span class="estado">COMIENZA EL 19/12/2026</span>
+    <div class="disponible-label">Disponible del presupuesto de la campaña</div>
+    <div class="disponible-monto">$50.000.000</div>
+    <div class="barra-wrap"><div class="barra"></div></div>
+    <div class="barra-txt">0.0% del presupuesto usado</div>
+    <div class="actualizado">Última actualización: 14/12/2026 09:11 hs (Arg.)</div>
+  </div>
+
+  <div class="grid">
+    <div class="mini">
+      <div class="mini-label">Presupuesto de la campaña</div>
+      <div class="mini-monto">$50.000.000</div>
+    </div>
+    <div class="mini">
+      <div class="mini-label">Cobrado en terminal en 3 cuotas</div>
+      <div class="mini-monto">$0</div>
+    </div>
+    <div class="mini mini-full">
+      <div class="mini-label">Ventas en terminal en 3 cuotas en la campaña</div>
+      <div class="mini-monto">0</div>
+    </div>
+  </div>
+
+  <div class="cond">
+    <strong>Condiciones de la campaña:</strong>
+    el presupuesto se consume por el monto cobrado en terminal (no QR) en 3 cuotas sin interés · todos los locales
+    &middot; vigencia 19/12/2026 al 24/12/2026 o hasta agotar presupuesto
+    &middot; días de campaña: todos los días.
+    Las anulaciones de ventas de días de campaña se descuentan del consumido.
+  </div>
+</main>
+<footer>Ibaceta · Herramienta interna de consulta — no válido como comprobante fiscal</footer>
+
+<script>
+  // Aviso de "dato desactualizado" del lado del navegador: si la actualización viene fallando en silencio,
+  // esta página vieja seguiría mostrando un número como válido. Se espera una corrida el mismo día de
+  // campaña (cada 30 min desde las 9:00) y una de cierre el día posterior (a las 12:00).
+  (function () {
+    var el = document.getElementById('aviso-desactualizado');
+    var actualizado = new Date(el.getAttribute('data-actualizado'));
+    var ahora = new Date();
+    var dias = [0, 1, 2, 3, 4, 5, 6];
+    var inicio = new Date('2026-12-19T00:00:00'), fin = new Date('2026-12-24T23:59:59');
+    var ayer = new Date(ahora.getTime() - 86400000);
+    var esHoy = actualizado.toDateString() === ahora.toDateString();
+    var promoHoy = ahora >= inicio && ahora <= fin && dias.indexOf(ahora.getDay()) >= 0 && ahora.getHours() >= 11;
+    var posterior = ayer >= inicio && ayer <= new Date(fin.getTime()) && dias.indexOf(ayer.getDay()) >= 0 && ahora.getHours() >= 13;
+    if ((promoHoy || posterior) && !esHoy) { el.style.display = 'block'; }
+  })();
+</script>
+</body>
+</html>

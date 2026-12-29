@@ -18,11 +18,11 @@
   .card { background:#fff; border-top:5px solid var(--accent); border-radius:var(--radius); box-shadow:var(--shadow);
           padding:26px 20px; margin-bottom:16px; text-align:center; }
   .estado { display:inline-block; font-family:'Montserrat',sans-serif; font-weight:700; font-size:.74rem; letter-spacing:.06em;
-            padding:5px 14px; border-radius:20px; margin-bottom:12px; background:#ECEFF1; color:#546E7A; }
+            padding:5px 14px; border-radius:20px; margin-bottom:12px; background:#E6F4EA; color:#0F5B3A; }
   .disponible-label { font-size:.85rem; color:#777; margin-bottom:4px; }
   .disponible-monto { font-family:'Montserrat',sans-serif; font-weight:800; font-size:2.4rem; line-height:1.1; color:#9E1B32; }
   .barra-wrap { background:#e6e6e6; border-radius:20px; height:12px; margin:18px 0 6px; overflow:hidden; }
-  .barra { height:100%; background:#D4A72C; width:10.3%; border-radius:20px; }
+  .barra { height:100%; background:#D4A72C; width:12.8%; border-radius:20px; }
   .barra-txt { font-size:.75rem; color:#888; }
   .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px; }
   .mini { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:14px; border-left:4px solid var(--accent2); }
@@ -54,17 +54,17 @@
   <div class="deco">✦ ❄ ✦ ❄ ✦</div>
 </header>
 <main>
-  <div id="aviso-desactualizado" data-actualizado="2026-12-28T09:31:20.751251">
+  <div id="aviso-desactualizado" data-actualizado="2026-12-29T08:21:12.029647">
     ⚠ <strong>Este dato podría estar desactualizado</strong> — la actualización automática no corrió hoy como debería.
     Avisale a Marcia antes de confiar en este número para presupuestar una venta.
   </div>
   <div class="card">
-    <span class="estado">CAMPAÑA FINALIZADA</span>
+    <span class="estado">DISPONIBLE</span>
     <div class="disponible-label">Disponible del presupuesto de la campaña</div>
-    <div class="disponible-monto">$44.827.058</div>
+    <div class="disponible-monto">$43.601.031</div>
     <div class="barra-wrap"><div class="barra"></div></div>
-    <div class="barra-txt">10.3% del presupuesto usado</div>
-    <div class="actualizado">Última actualización: 28/12/2026 09:31 hs (Arg.)</div>
+    <div class="barra-txt">12.8% del presupuesto usado</div>
+    <div class="actualizado">Última actualización: 29/12/2026 08:21 hs (Arg.)</div>
   </div>
 
   <div class="grid">
@@ -74,18 +74,18 @@
     </div>
     <div class="mini">
       <div class="mini-label">Cobrado en terminal en 3 cuotas</div>
-      <div class="mini-monto">$5.172.942</div>
+      <div class="mini-monto">$6.398.969</div>
     </div>
     <div class="mini mini-full">
       <div class="mini-label">Ventas en terminal en 3 cuotas en la campaña</div>
-      <div class="mini-monto">13</div>
+      <div class="mini-monto">19</div>
     </div>
   </div>
 
   <div class="cond">
     <strong>Condiciones de la campaña:</strong>
     el presupuesto se consume por el monto cobrado en terminal (no QR) en 3 cuotas sin interés · todos los locales
-    &middot; vigencia 19/12/2026 al 24/12/2026 o hasta agotar presupuesto
+    &middot; vigencia 19/12/2026 al 31/12/2026 o hasta agotar presupuesto
     &middot; días de campaña: todos los días.
     Las anulaciones de ventas de días de campaña se descuentan del consumido.
   </div>
@@ -101,7 +101,7 @@
     var actualizado = new Date(el.getAttribute('data-actualizado'));
     var ahora = new Date();
     var dias = [0, 1, 2, 3, 4, 5, 6];
-    var inicio = new Date('2026-12-19T00:00:00'), fin = new Date('2026-12-24T23:59:59');
+    var inicio = new Date('2026-12-19T00:00:00'), fin = new Date('2026-12-31T23:59:59');
     var ayer = new Date(ahora.getTime() - 86400000);
     var esHoy = actualizado.toDateString() === ahora.toDateString();
     var promoHoy = ahora >= inicio && ahora <= fin && dias.indexOf(ahora.getDay()) >= 0 && ahora.getHours() >= 11;
